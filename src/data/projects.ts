@@ -7,7 +7,84 @@ import funLearn from "@/assets/funlearn.jpeg";
 import smartBook from "@/assets/smartbook.jpeg";
 import gamified from "@/assets/gamefied.png";
 
+import servayni2 from "@/assets/servayni-new-2.jpeg";
+import servayni3 from "@/assets/servayni-new-3.jpeg";
+import servayni4 from "@/assets/servayni-new-4.jpeg";
+
+import servayniProvider1 from "@/assets/servayni-provider-1.jpeg";
+import servayniProvider2 from "@/assets/servayni-provider-2.jpeg";
+import servayniProvider3 from "@/assets/servayni-provider-3.jpeg";
+import servayniProvider4 from "@/assets/servayni-provider-4.jpeg";
+
+import servayniRider1 from "@/assets/servayni-rider-1.jpeg";
+import servayniRider2 from "@/assets/servayni-rider-2.jpeg";
+import servayniRider3 from "@/assets/servayni-rider-3.jpeg";
+
+import servayniAdmin from "@/assets/admin.png";
+
 export const projects = [
+  {
+    id: 996,
+    title: "Servayni — Admin Panel",
+    subtitle: "Building Management Dashboard",
+    description:
+      "A robust administrative dashboard for managing buildings, residents, and service requests within the Servayni ecosystem.",
+    longDescription:
+      "The Servayni Building Management panel enables property managers and administrators to oversee residential complexes, manage tenant requests, and track maintenance tasks. It provides a data-rich interface with tables, analytics, and comprehensive administrative controls.",
+    role: "Frontend Developer",
+    featured: true,
+    highlights: [
+      "Built comprehensive admin dashboard with complex data tables",
+      "Integrated property and tenant management modules",
+      "Implemented role-based access control and secure routing",
+      "Designed data visualisations for maintenance and service metrics",
+    ],
+    tags: ["Angular", "TypeScript", "Tailwind CSS", "REST API"],
+    image: servayniAdmin,
+    demoLink: "https://buildingmanagment.servayni.com/#/",
+  },
+  {
+    id: 997,
+    title: "Servayni — Rider App",
+    subtitle: "Delivery & Task Management Platform",
+    description:
+      "A dedicated application for Servayni riders and delivery agents to manage assigned tasks, navigate routes, and track daily earnings.",
+    longDescription:
+      "The Servayni Rider App streamlines the entire delivery and service fulfillment process. It features live mapping, task assignment notifications, step-by-step route navigation, and a detailed earnings ledger to ensure drivers have everything they need on the go.",
+    role: "Frontend Developer",
+    featured: true,
+    highlights: [
+      "Built rider-facing dashboard with active order tracking",
+      "Integrated real-time GPS tracking and map navigation",
+      "Designed an intuitive UI for quick status updates while driving",
+      "Implemented push notifications for new delivery assignments",
+    ],
+    tags: ["Angular", "Ionic", "TypeScript", "Tailwind CSS", "REST API"],
+    image: servayniRider1,
+    images: [servayniRider1, servayniRider2, servayniRider3],
+    demoLink: "https://play.google.com/store/apps/details?id=com.servayni.deliveryrider",
+  },
+  {
+    id: 998,
+    title: "Servayni — Provider App",
+    subtitle: "Service Management Platform",
+    description:
+      "A comprehensive business application for service providers to manage bookings, track earnings, and monitor performance in real-time.",
+    longDescription:
+      "The Servayni Provider App gives professionals full visibility into their operations. Features include live appointment tracking, revenue analytics, payout summaries, and configurable availability settings.",
+    role: "Frontend Developer",
+    featured: true,
+    highlights: [
+      "Built provider dashboard with revenue charts and KPI cards",
+      "Integrated live appointment scheduling and status updates",
+      "Implemented push notifications for new booking alerts",
+      "Optimised data-heavy views for mobile and desktop usage",
+    ],
+    tags: ["Angular", "Ionic", "TypeScript", "Tailwind CSS", "REST API"],
+    image: servayniProvider1,
+    images: [servayniProvider1, servayniProvider2, servayniProvider3, servayniProvider4],
+    demoLink: "#",
+  },
   {
     id: 1,
     title: "Servayni — Customer App",
@@ -27,7 +104,8 @@ export const projects = [
     ],
     tags: ["Angular", "Ionic", "TypeScript", "Tailwind CSS", "REST API"],
     image: servayniCustomer,
-    demoLink: "https://customer.servayni.com/",
+    images: [servayniCustomer, servayni2, servayni3, servayni4],
+    demoLink: "https://play.google.com/store/apps/details?id=com.serveayni",
   },
   {
     id: 2,

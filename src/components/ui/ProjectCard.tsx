@@ -1,6 +1,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
+import {
+  type CarouselApi,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 export interface ProjectCardProps {
   title: string;
@@ -9,6 +17,7 @@ export interface ProjectCardProps {
   longDescription?: string;
   tags: string[];
   image: string;
+  images?: string[];
   demoLink: string;
   githubLink?: string;
   featured?: boolean;
@@ -18,7 +27,29 @@ export interface ProjectCardProps {
 
 export function ProjectCard(props: ProjectCardProps) {
   const [open, setOpen] = useState(false);
+  const [modalApi, setModalApi] = useState<CarouselApi>();
+  const [compactApi, setCompactApi] = useState<CarouselApi>();
   const { title, subtitle, description, tags, image, featured } = props;
+
+  // Auto-play for modal carousel
+  useEffect(() => {
+    if (!modalApi) return;
+    const interval = setInterval(() => {
+      if (modalApi.canScrollNext()) modalApi.scrollNext();
+      else modalApi.scrollTo(0);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [modalApi]);
+
+  // Auto-play for compact carousel
+  useEffect(() => {
+    if (!compactApi) return;
+    const interval = setInterval(() => {
+      if (compactApi.canScrollNext()) compactApi.scrollNext();
+      else compactApi.scrollTo(0);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, [compactApi]);
 
   // Tell CursorFollower a modal is open so it elevates its z-index
   useEffect(() => {
@@ -47,13 +78,31 @@ export function ProjectCard(props: ProjectCardProps) {
 
         {/* Image */}
         <div className="relative h-48 overflow-hidden shrink-0">
-          <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-          <img
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          />
-          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-card to-transparent z-10" />
+          <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none" />
+          {props.images && props.images.length > 1 ? (
+            <Carousel setApi={setCompactApi} className="w-full h-full">
+              <CarouselContent>
+                {props.images.map((img, idx) => (
+                  <CarouselItem key={idx}>
+                    <div className="relative h-48 w-full">
+                      <img
+                        src={img}
+                        alt={`${props.title} - image ${idx + 1}`}
+                        className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+            </Carousel>
+          ) : (
+            <img
+              src={image}
+              alt={title}
+              className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
+            />
+          )}
+          <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-card to-transparent z-10 pointer-events-none" />
         </div>
 
         {/* Body */}
@@ -169,11 +218,31 @@ export function ProjectCard(props: ProjectCardProps) {
 
                 {/* Hero image */}
                 <div className="relative h-56 overflow-hidden rounded-t-sm shrink-0">
-                  <img
-                    src={props.image}
-                    alt={props.title}
-                    className="w-full h-full object-cover object-top"
-                  />
+                  {props.images && props.images.length > 1 ? (
+                    <Carousel setApi={setModalApi} className="w-full h-full">
+                      <CarouselContent>
+                        {props.images.map((img, idx) => (
+                          <CarouselItem key={idx}>
+                            <div className="relative h-56 w-full">
+                              <img
+                                src={img}
+                                alt={`${props.title} - image ${idx + 1}`}
+                                className="w-full h-full object-contain object-center"
+                              />
+                            </div>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                      <CarouselPrevious className="left-2 bg-background/50 border-none hover:bg-background/80" />
+                      <CarouselNext className="right-2 bg-background/50 border-none hover:bg-background/80" />
+                    </Carousel>
+                  ) : (
+                    <img
+                      src={props.image}
+                      alt={props.title}
+                      className="w-full h-full object-contain object-center"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
                   {featured && (
                     <div className="absolute top-4 left-4 px-2.5 py-1 bg-primary text-primary-foreground text-[10px] font-bold uppercase tracking-widest rounded-sm">
